@@ -62,6 +62,50 @@
 
 // Expected output: your configuration message followed by a sentence explaining a Promise. The exact wording can vary.
 
+// import 'dotenv/config';
+// import Groq from 'groq-sdk';
+
+// const apiKey = process.env.GROQ_API_KEY;
+
+// if (!apiKey) {
+//   throw new Error('Missing GROQ_API_KEY in configuration');
+// }
+
+// const client = new Groq({ apiKey });
+
+// console.log('Configuration loaded; client created');
+
+// async function askAI(question) {
+//   const response = await client.chat.completions.create({
+//     model: 'openai/gpt-oss-20b',
+//     messages: [
+//       {
+//         role: 'user',
+//         content: question,
+//       },
+//     ],
+//   });
+//   const askQuestion = response.choices[0].message.content;
+//   return askQuestion;
+// }
+
+// async function main() {
+//   try {
+//     const answer = await askAI(
+//       'What is a JavaScript Promise? Answer in one sentence.',
+//     );
+//     console.log(answer);
+//   } catch (error) {
+//     console.log(`Request failed: ${error.message}`);
+//   }
+// }
+
+// main();
+
+// ----------------------------------
+
+// Open Notes Practice: 2
+
 import 'dotenv/config';
 import Groq from 'groq-sdk';
 
@@ -90,13 +134,23 @@ async function askAI(question) {
 }
 
 async function main() {
-  try {
-    const answer = await askAI(
-      'What is a JavaScript Promise? Answer in one sentence.',
-    );
-    console.log(answer);
-  } catch (error) {
-    console.log(`Request failed: ${error.message}`);
+  const questions = [
+    'Is Web Development a viable option in 2026 - 2027? Answer in one short sentence, using no more than 20 words.',
+    'How long does it take to study Web Development? Answer in one short sentence, using no more than 20 words.',
+    'What are the top 5 career areas to pursue in 2027? Answer in one short sentence, using no more than 20 words.',
+  ];
+
+  for (const question of questions) {
+    try {
+      const answer = await askAI(question);
+      const message = `
+      Question: ${question}
+      Answer: ${answer}
+      `;
+      console.log(message);
+    } catch (error) {
+      console.log(`Request failed: ${error.message}`);
+    }
   }
 }
 
